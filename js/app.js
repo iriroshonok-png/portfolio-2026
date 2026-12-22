@@ -1190,6 +1190,20 @@
     if (Math.abs(e.deltaY) < 8) return;
     advanceStory(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
+  let storySwipeY = null;
+  story.addEventListener("pointerdown", (e) => {
+    if (!state.storyStarted || state.storyDone) return;
+    if (e.target.closest("button")) return;
+    storySwipeY = e.clientY;
+  });
+  story.addEventListener("pointerup", (e) => {
+    if (storySwipeY == null) return;
+    const dy = storySwipeY - e.clientY;
+    storySwipeY = null;
+    if (Math.abs(dy) < 40) return;
+    advanceStory(dy > 0 ? 1 : -1);
+  });
+  story.addEventListener("pointercancel", () => { storySwipeY = null; });
   window.addEventListener("resize", () => {
     if (!renderer) return;
     camera.aspect = window.innerWidth / window.innerHeight;
