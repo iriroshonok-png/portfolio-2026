@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>100 Photos — acting portfolio</title>
+    <meta name="description" content="Acting portfolio Ирины Мирзоевой. Прогулка по галерее фото." />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400;1,500&family=Manrope:wght@300;400;500;600&family=Oranienbaum&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css?v=match25" />
+  </head>
+  <body>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+    <div class="preloader" id="preloader">
+      <div class="preloader__photo"></div>
+      <div class="preloader__veil"></div>
+      <div class="preloader__digits" id="preDigits" aria-hidden="true">
+        <span class="digit"><span class="digit__strip">0</span></span>
+        <span class="digit"><span class="digit__strip">0</span></span>
+        <span class="digit"><span class="digit__strip">0</span></span>
+      </div>
+      <p class="preloader__cap">100 Photos<br />acting portfolio</p>
+    </div>
+
+    <section class="intro" id="intro">
+      <div class="intro__bg"></div>
+      <div class="intro__veil"></div>
+      <p class="intro__place">Алматы · 1993–2026</p>
+      <div class="intro__copy">
+        <p class="intro__year">100</p>
+        <p class="intro__kicker">photos gallery</p>
+        <h1 class="intro__title">acting portfolio</h1>
+        <p class="intro__lead">Ирина Мирзоева. Актриса театра и кино. Прогулка по фотографиям, от сцены до пластического перфоманса.</p>
+      </div>
+      <button class="intro__enter" id="enterBtn" type="button" aria-label="Enter with sound">
+        <span>Enter</span>
+      </button>
+      <button class="intro__sound" id="introSound" type="button" aria-pressed="true">Sound on</button>
+      <p class="socials">
+        <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTAwNTA5MTQ2MjU5Nzg2?gwpx=MXhuOXA3NWFuZHVp" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/77053077370" target="_blank" rel="noopener">WhatsApp</a>
+      </p>
+      <p class="intro__foot">Ирина Мирзоева · acting portfolio</p>
+    </section>
+
+    <section class="story" id="story" hidden>
+      <video id="storyVideo" playsinline loop></video>
+      <div class="story__veil"></div>
+      <p class="story__year" id="storyYear">1993</p>
+      <p class="story__text" id="storyText"></p>
+      <p class="story__hint" id="storyHint"><i></i>Scroll to explore</p>
+      <div class="story__chapter">
+        <span id="storyChapter">I · Алматы</span>
+        <b id="storyBar"></b>
+      </div>
+      <button class="story__skip" id="storySkip" type="button">Skip</button>
+      <button class="sound-fab" id="storySound" type="button" aria-label="Sound"></button>
+    </section>
+
+    <div class="fade" id="fade" hidden></div>
+
+    <div class="experience" id="experience" hidden>
+      <canvas id="scene"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="hud">
+        <nav class="hud__nav">
+          <button type="button" data-jump="gallery">Gallery</button>
+          <button type="button" data-jump="lilies">Moon</button>
+        </nav>
+        <a class="hud__brand" href="#top" id="toStart">100<small>Photos</small></a>
+        <button class="hud__works" type="button" data-jump="works">All works</button>
+      </header>
+
+      <div class="lake-phrase" id="lakePhrase" aria-live="polite"></div>
+      <p class="scroll-hint" id="scrollHint"><i></i>Scroll to explore</p>
+      <button class="sound-fab" id="soundBtn" type="button" aria-pressed="false" aria-label="Sound"></button>
+
+      <aside class="caption" id="caption" hidden>
+        <p class="caption__year" id="capYear"></p>
+        <h2 id="capTitle"></h2>
+        <p class="caption__meta" id="capMeta"></p>
+        <p class="caption__text" id="capText"></p>
+        <button type="button" class="caption__close" id="capClose">Close</button>
+      </aside>
+
+      <div class="finale-copy" id="finaleCopy" hidden>
+        <p class="finale-copy__eye">Алматы · 2026</p>
+        <h2>Более 10 лет опыта коммерческих актерских проектов</h2>
+        <p>Актерское мастерство, моделинг, вокал, пластический перфоманс.</p>
+        <p class="finale-copy__phone">Связаться для сотрудничества · +77053077370</p>
+        <p class="socials">
+          <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTAwNTA5MTQ2MjU5Nzg2?gwpx=MXhuOXA3NWFuZHVp" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/77053077370" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="scroll-track" id="scrollTrack" hidden></div>
+
+    <section class="works" id="works" hidden>
+      <div class="works__pin">
+        <div class="works__top">
+          <div class="works__head">
+            <p class="works__year" id="worksYear">2026</p>
+            <div>
+              <h2 id="worksTitle">Фото 01</h2>
+              <p class="works__meta" id="worksMeta">acting portfolio</p>
+            </div>
+          </div>
+          <p class="works__count" id="worksCount">No. 01<br />of 10</p>
+        </div>
+
+        <div class="works__stage" id="worksStage"></div>
+        <div class="works__timeline" id="worksTimeline" aria-label="Временная шкала 2010–2026"></div>
+
+        <footer class="works__foot">
+          <p>Связаться для сотрудничества<br /><a href="tel:+77053077370">+77053077370</a></p>
+          <p class="socials">
+            <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTAwNTA5MTQ2MjU5Nzg2?gwpx=MXhuOXA3NWFuZHVp" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://wa.me/77053077370" target="_blank" rel="noopener">WhatsApp</a>
+          </p>
+          <p>Ирина Мирзоева · acting portfolio</p>
+          <button type="button" id="backToHall">Back to the gallery ↑</button>
+        </footer>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox__close" id="lbClose">Close</button>
+      <div class="lightbox__body" id="lbBody"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="js/data.js?v=match30"></script>
+    <script src="js/app.js?v=match30"></script>
+  </body>
+</html>
